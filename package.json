@@ -1,7 +1,8 @@
 {
-  "name": "pry_moduloe",
-  "version": "0.1.0",
+  "name": "front-umi",
+  "version": "1.0.0",
   "private": true,
+  "description": "Frontend React con autenticación 2FA y Google OAuth",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -37,5 +38,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "proxy": "http://localhost:4000"
 }

@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# Frontend UMI - Sistema de Autenticación con 2FA y Google OAuth
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend desarrollado en React con sistema completo de autenticación de dos factores (2FA) por correo electrónico y autenticación con Google OAuth 2.0.
 
-## Available Scripts
+## 🚀 Características
 
-In the project directory, you can run:
+✅ **Registro de usuarios** con validación completa de datos
+✅ **Autenticación 2FA** por correo electrónico en registro y login
+✅ **Login con Google OAuth 2.0**
+✅ **Gestión de sesión** con JWT y Context API
+✅ **Rutas protegidas** con React Router
+✅ **Dashboard de usuario** con información de la cuenta
+✅ **Perfil editable** de usuario
+✅ **Diseño responsive** y moderno
+✅ **Validación en tiempo real** de formularios
 
-### `npm start`
+## 📋 Requisitos Previos
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js (v14 o superior)
+- npm o yarn
+- Backend UMI corriendo en `http://localhost:4000`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🔧 Instalación
 
-### `npm test`
+### 1. Clonar el repositorio
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/Gilberto625/front-umi.git
+cd front-umi
+```
 
-### `npm run build`
+### 2. Instalar dependencias
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Configurar el backend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Asegúrate de que el backend esté corriendo en `http://localhost:4000`.
+La URL del backend está configurada en `src/Servicios/autenticacion.js`
 
-### `npm run eject`
+### 4. Iniciar la aplicación
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+La aplicación se abrirá en `http://localhost:3000`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🗺️ Rutas de la Aplicación
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Rutas Públicas
+- `/login` → Página de inicio de sesión
+- `/registro` → Página de registro de usuarios
+- `/auth/google/success` → Callback de Google OAuth
 
-## Learn More
+### Rutas Protegidas
+- `/dashboard` → Dashboard principal del usuario
+- `/perfil` → Página de edición de perfil
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔐 Flujos de Autenticación
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Registro
+1. Completar formulario → 2. Recibir código por email → 3. Verificar código 2FA
 
-### Code Splitting
+### Login
+1. Ingresar credenciales → 2. Recibir código 2FA → 3. Verificar código → 4. Acceso al dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Google OAuth
+1. Click en "Continuar con Google" → 2. Autorizar → 3. Redirección automática
 
-### Analyzing the Bundle Size
+## 📦 Scripts Disponibles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm start     # Iniciar en desarrollo
+npm run build # Build de producción
+npm test      # Ejecutar tests
+```
 
-### Making a Progressive Web App
+## 🛡️ Seguridad
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Validación de formularios
+- Tokens JWT en localStorage
+- Rutas protegidas con `ProtectedRoute`
+- Verificación automática de sesión
+- Logout automático si token inválido
 
-### Advanced Configuration
+## 👤 Autor
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+**Gilberto625**
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Desarrollado con ❤️ usando React

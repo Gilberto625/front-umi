@@ -1,7 +1,20 @@
 import React, { useState } from "react";
-import { verificarRegistro2FA, reenviarRegistro2FA } from "../Servicios/autenticacion";
+import {
+  verificarRegistro2FA,
+  reenviarRegistro2FA,
+  verificarLogin2FA,
+  reenviarLogin2FA
+} from "../Servicios/autenticacion";
+import { useAuth } from "../context/AuthContext";
 
-export default function FormularioCodigo2FA({ tempToken, destino, onExito, onVolver }) {
+export default function FormularioCodigo2FA({
+  tempToken,
+  destino,
+  onExito,
+  onVolver,
+  esLogin = false
+}) {
+  const { login } = useAuth();
   const [codigo, setCodigo] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [msg, setMsg] = useState("");
@@ -11,9 +24,24 @@ export default function FormularioCodigo2FA({ tempToken, destino, onExito, onVol
     setMsg("");
     try {
       setEnviando(true);
-      await verificarRegistro2FA({ tempToken, codigo });
-      setMsg("✅ Verificado. Tu cuenta está lista.");
-      onExito && onExito();
+
+      if (esLogin) {
+        // Verificar código de login
+        const res = await verificarLogin2FA({ tempToken, codigo });
+        setMsg("✅ Inicio de sesión exitoso.");
+
+        // Guardar token y usuario en el contexto
+        if (res.token && res.usuario) {
+          login(res.token, res.usuario);
+        }
+
+        onExito && onExito();
+      } else {
+        // Verificar código de registro
+        await verificarRegistro2FA({ tempToken, codigo });
+        setMsg("✅ Verificado. Tu cuenta está lista.");
+        onExito && onExito();
+      }
     } catch (err) {
       setMsg("❌ " + (err.message || "Error al verificar"));
     } finally {
@@ -25,7 +53,13 @@ export default function FormularioCodigo2FA({ tempToken, destino, onExito, onVol
     setMsg("");
     try {
       setEnviando(true);
-      await reenviarRegistro2FA({ tempToken });
+
+      if (esLogin) {
+        await reenviarLogin2FA({ tempToken });
+      } else {
+        await reenviarRegistro2FA({ tempToken });
+      }
+
       setMsg("✔️ Código reenviado a " + destino);
     } catch (err) {
       setMsg("❌ " + (err.message || "No se pudo reenviar"));
@@ -37,7 +71,9 @@ export default function FormularioCodigo2FA({ tempToken, destino, onExito, onVol
   return (
     <div className="contenedor-formulario">
       <div className="encabezado">
-        <h1 className="titulo">Verifica tu cuenta</h1>
+        <h1 className="titulo">
+          {esLogin ? "Verificación de Login" : "Verifica tu cuenta"}
+        </h1>
         <p className="subtitulo">Enviamos un código a <b>{destino}</b></p>
       </div>
 

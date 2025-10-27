@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import CampoTexto from "./CampoTexto";
 import CampoContrasena from "./Campocontrasena";
 import FormularioCodigo2FA from "./FormularioCodigo2FA";
@@ -10,6 +11,7 @@ const passRegex =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d\S]{8,}$/; // 8+, minúscula, mayúscula y número
 
 export default function RegistroFormulario({ alEnviar }) {
+  const navigate = useNavigate();
   const [valores, setValores] = useState({
     nombre: "",
     apellidopaterno: "",
@@ -286,6 +288,17 @@ export default function RegistroFormulario({ alEnviar }) {
             <button className="boton-principal" type="submit" disabled={enviando}>
               {enviando ? "Procesando..." : "Crear cuenta"}
             </button>
+
+            <p className="nota-legal">
+              ¿Ya tienes cuenta?{" "}
+              <button
+                type="button"
+                className="btn-ver"
+                onClick={() => navigate("/login")}
+              >
+                Inicia sesión aquí
+              </button>
+            </p>
 
             <p className="nota-legal">
               Al registrarte aceptas nuestros Términos y el Aviso de Privacidad.
